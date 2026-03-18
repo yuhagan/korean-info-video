@@ -1,7 +1,7 @@
 {
   "name": "info-video",
   "version": "1.0.0",
-  "description": "Korean informational video MVP with Remotion",
+  "description": "Korean informational video MVP with Remotion — API-key-free workflow: edit video-config.json → npm run pipeline",
   "scripts": {
     "start": "npx remotion studio src/index.ts",
     "render": "npx remotion render src/index.ts SingleVideo out/first-video.mp4",
