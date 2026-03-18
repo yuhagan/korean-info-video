@@ -32,21 +32,49 @@ function splitSentences(text) {
 
 // ── 2. 문자 수 비례로 각 문장의 시작·끝 시각 계산 ──────────────────────
 // 구두점·공백을 제외한 실질 글자 수로 비율을 구한다.
+// • MIN_DISPLAY: 짧은 문장도 최소 2초 노출 보장 (2-pass 알고리즘)
+// • LAST_LINGER: 마지막 문장 0.4초 여운
+const MIN_DISPLAY = 2.0;
+const LAST_LINGER = 0.4;
+
 function calcTimings(sentences, totalSec, leadIn = 0.15) {
   const lengths = sentences.map((s) =>
     Math.max(1, s.replace(/[.!?,\s]/g, "").length)
   );
-  const total = lengths.reduce((a, b) => a + b, 0);
-  const usable = totalSec - leadIn; // 마지막은 자연스럽게 끝냄
+  const totalChars = lengths.reduce((a, b) => a + b, 0);
+  const usable = totalSec - leadIn;
+
+  // pass 1: 비례 배분
+  let durs = lengths.map((l) => (l / totalChars) * usable);
+
+  // pass 2: 최소 노출 시간 보장 (오디오가 너무 짧으면 스킵)
+  const canEnforce = sentences.length * MIN_DISPLAY <= usable;
+  if (canEnforce) {
+    const shortfall = durs.reduce((sum, d) => sum + Math.max(0, MIN_DISPLAY - d), 0);
+    const surplus   = durs.reduce((sum, d) => sum + Math.max(0, d - MIN_DISPLAY), 0);
+    if (shortfall > 0 && surplus >= shortfall) {
+      const trimRatio = (surplus - shortfall) / surplus;
+      durs = durs.map((d) =>
+        d < MIN_DISPLAY ? MIN_DISPLAY : MIN_DISPLAY + (d - MIN_DISPLAY) * trimRatio
+      );
+    }
+  }
 
   let cursor = leadIn;
-  return sentences.map((text, i) => {
-    const dur = (lengths[i] / total) * usable;
+  const result = sentences.map((text, i) => {
     const startSec = round(cursor);
-    cursor += dur;
+    cursor += durs[i];
     const endSec = round(Math.min(cursor, totalSec));
     return { text, startSec, endSec };
   });
+
+  // 마지막 문장 여운
+  if (result.length > 0) {
+    const last = result[result.length - 1];
+    last.endSec = round(Math.min(last.endSec + LAST_LINGER, totalSec));
+  }
+
+  return result;
 }
 
 function round(n) {

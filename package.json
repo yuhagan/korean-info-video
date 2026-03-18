@@ -8,12 +8,14 @@
     "render:hero": "npx remotion render src/index.ts HeroScene out/hero.mp4",
     "render:list": "npx remotion render src/index.ts ListScene out/list.mp4",
     "render:stat": "npx remotion render src/index.ts StatScene out/stat.mp4",
+    "generate:config": "node scripts/generate-config.js",
     "generate:audio": "node scripts/generate-audio.js",
     "sync:durations": "node scripts/sync-durations.js",
     "generate:subtitles": "node scripts/generate-subtitles.js",
     "pipeline": "npm run generate:audio && npm run sync:durations && npm run generate:subtitles && npm run render"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.79.0",
     "@remotion/cli": "^4.0.0",
     "msedge-tts": "^2.0.4",
     "music-metadata": "^11.12.3",

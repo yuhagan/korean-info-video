@@ -14,11 +14,10 @@ export type BulletItem = {
 
 export type ListSceneProps = {
   title: string;
-  items: [BulletItem, BulletItem, BulletItem];
+  items: BulletItem[];  // 2~5개 대응
   bgColor?: string;
   accentColor?: string;
 };
-
 
 const BulletCard: React.FC<{
   item: BulletItem;
@@ -26,7 +25,11 @@ const BulletCard: React.FC<{
   accentColor: string;
   frame: number;
   fps: number;
-}> = ({ item, index, accentColor, frame, fps }) => {
+  cardPadding: string;
+  labelSize: number;
+  descSize: number;
+  iconSize: number;
+}> = ({ item, index, accentColor, frame, fps, cardPadding, labelSize, descSize, iconSize }) => {
   const delay = 15 + index * 12;
 
   const scale = spring({
@@ -51,19 +54,13 @@ const BulletCard: React.FC<{
         gap: "32px",
         background: "#FFFFFF",
         borderRadius: "20px",
-        padding: "36px 48px",
+        padding: cardPadding,
         boxShadow: "0 4px 24px rgba(0,0,0,0.08)",
         borderLeft: `8px solid ${accentColor}`,
       }}
     >
       {/* 아이콘 */}
-      <div
-        style={{
-          fontSize: "56px",
-          lineHeight: 1,
-          flexShrink: 0,
-        }}
-      >
+      <div style={{ fontSize: `${iconSize}px`, lineHeight: 1, flexShrink: 0 }}>
         {item.icon}
       </div>
 
@@ -71,17 +68,17 @@ const BulletCard: React.FC<{
       <div style={{ flex: 1 }}>
         <div
           style={{
-            fontSize: "34px",
+            fontSize: `${labelSize}px`,
             fontWeight: 800,
             color: "#1B2A4A",
-            marginBottom: "8px",
+            marginBottom: "6px",
           }}
         >
           {item.label}
         </div>
         <div
           style={{
-            fontSize: "26px",
+            fontSize: `${descSize}px`,
             fontWeight: 400,
             color: "#5A7080",
             lineHeight: 1.4,
@@ -94,12 +91,12 @@ const BulletCard: React.FC<{
       {/* 순번 */}
       <div
         style={{
-          width: "52px",
-          height: "52px",
+          width: `${iconSize - 4}px`,
+          height: `${iconSize - 4}px`,
           borderRadius: "50%",
           backgroundColor: accentColor,
           color: "#fff",
-          fontSize: "26px",
+          fontSize: `${descSize}px`,
           fontWeight: 900,
           display: "flex",
           alignItems: "center",
@@ -128,6 +125,14 @@ export const ListScene: React.FC<ListSceneProps> = ({
   const titleY = interpolate(frame, [0, 12], [-20, 0], {
     extrapolateRight: "clamp",
   });
+
+  // 항목 수에 따라 카드 크기 자동 조정 (2~5개 대응)
+  const n = items.length;
+  const cardPadding = n <= 2 ? "44px 52px" : n === 3 ? "36px 48px" : n === 4 ? "24px 40px" : "16px 32px";
+  const labelSize   = n <= 3 ? 34 : n === 4 ? 28 : 24;
+  const descSize    = n <= 3 ? 26 : n === 4 ? 22 : 18;
+  const iconSize    = n <= 3 ? 56 : n === 4 ? 44 : 36;
+  const cardGap     = n <= 3 ? 24 : n === 4 ? 16 : 10;
 
   return (
     <AbsoluteFill
@@ -160,7 +165,7 @@ export const ListScene: React.FC<ListSceneProps> = ({
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: "24px",
+          gap: `${cardGap}px`,
           flex: 1,
           justifyContent: "center",
         }}
@@ -173,6 +178,10 @@ export const ListScene: React.FC<ListSceneProps> = ({
             accentColor={accentColor}
             frame={frame}
             fps={fps}
+            cardPadding={cardPadding}
+            labelSize={labelSize}
+            descSize={descSize}
+            iconSize={iconSize}
           />
         ))}
       </div>

@@ -2,6 +2,7 @@ import type { HeroSceneProps } from "./scenes/HeroScene";
 import type { ListSceneProps } from "./scenes/ListScene";
 import type { StatSceneProps } from "./scenes/StatScene";
 import rawConfig from "../video-config.json";
+export { THEME } from "./theme";
 
 // ─────────────────────────────────────────────
 // 영상 공통 설정 (변경 불필요 시 그대로 유지)
