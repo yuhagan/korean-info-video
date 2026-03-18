@@ -1,0 +1,15 @@
+node_modules/
+
+# 렌더 출력 (바이너리, 용량 큼)
+out/
+output/
+
+# 생성된 오디오 (pipeline으로 재생성 가능)
+public/audio/
+
+# 생성된 자막 (pipeline으로 재생성 가능)
+public/subtitles/
+
+# 탐색용 임시 파일
+scripts/_probe.js
+scripts/_probe_out.json

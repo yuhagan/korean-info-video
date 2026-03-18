@@ -1,0 +1,29 @@
+{
+  "name": "info-video",
+  "version": "1.0.0",
+  "description": "Korean informational video MVP with Remotion",
+  "scripts": {
+    "start": "npx remotion studio src/index.ts",
+    "render": "npx remotion render src/index.ts SingleVideo out/first-video.mp4",
+    "render:hero": "npx remotion render src/index.ts HeroScene out/hero.mp4",
+    "render:list": "npx remotion render src/index.ts ListScene out/list.mp4",
+    "render:stat": "npx remotion render src/index.ts StatScene out/stat.mp4",
+    "generate:audio": "node scripts/generate-audio.js",
+    "sync:durations": "node scripts/sync-durations.js",
+    "generate:subtitles": "node scripts/generate-subtitles.js",
+    "pipeline": "npm run generate:audio && npm run sync:durations && npm run generate:subtitles && npm run render"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "msedge-tts": "^2.0.4",
+    "music-metadata": "^11.12.3",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
